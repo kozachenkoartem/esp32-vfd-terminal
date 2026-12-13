@@ -1,0 +1,37 @@
+menu "VFD terminal development"
+config MANAGED_DEVICE_HOSTNAME
+    string "Device hostname"
+    default "vfd-terminal"
+config MANAGED_DEVICE_AP_SSID
+    string "Recovery AP SSID"
+    default "VFD-Setup"
+config MANAGED_DEVICE_AP_PASSWORD
+    string "Initial recovery AP password"
+    default ""
+config MANAGED_DEVICE_ADMIN_USERNAME
+    string "Administrator username"
+    default "operator"
+config MANAGED_DEVICE_BOOTSTRAP_PASSWORD
+    string "Initial administrator password"
+    default ""
+config VFD_TIMEZONE
+    string "POSIX timezone (empty means unknown)"
+    default ""
+config VFD_EXPERIMENTAL_SUBSCRIBER
+    bool "Compile experimental weather receiver"
+    depends on MBEDTLS_HAVE_TIME
+    select MBEDTLS_HAVE_TIME_DATE
+    default n
+config VFD_EXPERIMENTAL_TRUST_SNTP
+    bool "Allow first SNTP sync as weather time trust in test builds"
+    depends on VFD_EXPERIMENTAL_SUBSCRIBER
+    default n
+config VFD_EXPERIMENTAL_TRUST_TZ_PAIR
+    bool "Use manually verified IANA and POSIX timezone pair in test builds"
+    depends on VFD_EXPERIMENTAL_SUBSCRIBER
+    default n
+config VFD_DIAGNOSTIC_WEATHER
+    bool "Log weather receiver freshness without values"
+    depends on VFD_EXPERIMENTAL_SUBSCRIBER
+    default n
+endmenu

@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.16)
+project(noritake_host_tests C)
+enable_testing()
+add_executable(noritake_tests test.c ../../components/noritake_vfd/noritake_vfd.c)
+target_include_directories(noritake_tests PRIVATE ../../components/noritake_vfd/include)
+target_compile_options(noritake_tests PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME noritake_tests COMMAND noritake_tests)

@@ -1,0 +1,2 @@
+#pragma once
+#define CONFIG_VFD_EXPERIMENTAL_SUBSCRIBER 0

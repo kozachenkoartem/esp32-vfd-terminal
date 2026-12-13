@@ -1,0 +1,16 @@
+cmake_minimum_required(VERSION 3.16)
+project(weather_json_tests LANGUAGES C CXX)
+if(NOT ESP_IDF_SOURCE_PATH OR NOT EXISTS "${ESP_IDF_SOURCE_PATH}/components/json/cJSON/cJSON.c")
+    message(FATAL_ERROR "Set ESP_IDF_SOURCE_PATH to the ESP-IDF source directory")
+endif()
+enable_testing()
+add_library(cjson "${ESP_IDF_SOURCE_PATH}/components/json/cJSON/cJSON.c")
+target_include_directories(cjson PUBLIC "${ESP_IDF_SOURCE_PATH}/components/json/cJSON")
+add_executable(weather_json_tests test.cpp ../../components/weather_state/weather_state.cpp
+               ../../components/weather_state/weather_json.cpp ../../components/weather_state/weather_text.cpp ../../components/weather_state/weather_fragments.cpp
+               ../../components/weather_state/weather_session.cpp)
+target_include_directories(weather_json_tests PRIVATE ../../components/weather_state/include)
+target_compile_features(weather_json_tests PRIVATE cxx_std_17)
+target_compile_options(weather_json_tests PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+target_link_libraries(weather_json_tests PRIVATE cjson)
+add_test(NAME weather_json_tests COMMAND weather_json_tests)

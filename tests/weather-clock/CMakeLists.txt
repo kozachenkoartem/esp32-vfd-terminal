@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(weather_clock_tests LANGUAGES CXX)
+enable_testing()
+add_executable(weather_clock_tests test.cpp ../../components/weather_clock/weather_clock.cpp)
+target_include_directories(weather_clock_tests PRIVATE ../../components/weather_clock/include ../../components/weather_state/include)
+target_compile_features(weather_clock_tests PRIVATE cxx_std_17)
+target_compile_options(weather_clock_tests PRIVATE -Wall -Wextra -Werror -UNDEBUG)
+add_test(NAME weather_clock_tests COMMAND weather_clock_tests)

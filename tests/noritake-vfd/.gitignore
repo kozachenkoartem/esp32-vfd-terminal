@@ -1,0 +1,4 @@
+/build/
+/esp-build/build/
+/esp-build/sdkconfig
+/esp-build/sdkconfig.old

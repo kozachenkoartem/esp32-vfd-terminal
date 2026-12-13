@@ -1,0 +1,3 @@
+#pragma once
+
+constexpr char kMqttCaCertificate[] = R"vfd_ca(@VFD_MQTT_CA_PEM@)vfd_ca";

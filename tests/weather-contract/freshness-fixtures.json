@@ -1,0 +1,23 @@
+{
+  "status": "synthetic-not-an-approved-wire-contract",
+  "today_expiry": [
+    {"name": "cache_first", "timezone": "Etc/UTC", "today_date": "2030-01-15", "cache_expires_at": 1894711500, "next_midnight": 1894752000, "expected_expires_at": 1894711500},
+    {"name": "midnight_first", "timezone": "Etc/UTC", "today_date": "2030-01-15", "cache_expires_at": 1894752600, "next_midnight": 1894752000, "expected_expires_at": 1894752000},
+    {"name": "equal_bounds", "timezone": "Etc/UTC", "today_date": "2030-01-15", "cache_expires_at": 1894752000, "next_midnight": 1894752000, "expected_expires_at": 1894752000},
+    {"name": "dst_spring_23_hours", "timezone": "Europe/Berlin", "today_date": "2026-03-29", "day_start": 1774738800, "cache_expires_at": 1774825200, "next_midnight": 1774821600, "expected_expires_at": 1774821600},
+    {"name": "dst_autumn_25_hours", "timezone": "Europe/Berlin", "today_date": "2026-10-25", "day_start": 1792879200, "cache_expires_at": 1792972800, "next_midnight": 1792969200, "expected_expires_at": 1792969200}
+  ],
+  "expiry_boundary": [
+    {"name": "before_expiry", "now": 1894711199, "expires_at": 1894711200, "expired": false},
+    {"name": "at_expiry", "now": 1894711200, "expires_at": 1894711200, "expired": true},
+    {"name": "after_expiry", "now": 1894711201, "expires_at": 1894711200, "expired": true}
+  ],
+  "future_skew": [
+    {"name": "received_plus_299", "field": "received_at", "trusted_now": 1894708800, "value": 1894709099, "within_limit": true, "expires_at": 1894711500},
+    {"name": "received_plus_300", "field": "received_at", "trusted_now": 1894708800, "value": 1894709100, "within_limit": true, "expires_at": 1894711500},
+    {"name": "received_plus_301", "field": "received_at", "trusted_now": 1894708800, "value": 1894709101, "within_limit": false, "expires_at": 1894711500},
+    {"name": "valid_plus_299", "field": "current.valid_at", "trusted_now": 1894708800, "value": 1894709099, "within_limit": true, "expires_at": 1894711500},
+    {"name": "valid_plus_300", "field": "current.valid_at", "trusted_now": 1894708800, "value": 1894709100, "within_limit": true, "expires_at": 1894711500},
+    {"name": "valid_plus_301", "field": "current.valid_at", "trusted_now": 1894708800, "value": 1894709101, "within_limit": false, "expires_at": 1894711500}
+  ]
+}

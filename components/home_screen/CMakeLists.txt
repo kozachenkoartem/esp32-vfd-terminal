@@ -1,0 +1,7 @@
+set(home_screen_sources "home_screen.c")
+set(home_screen_includes "include")
+if(DEFINED HOME_SCREEN_ASSET_DIR)
+    list(APPEND home_screen_sources "home_screen_fonts.c")
+    list(APPEND home_screen_includes "${HOME_SCREEN_ASSET_DIR}")
+endif()
+idf_component_register(SRCS ${home_screen_sources} INCLUDE_DIRS ${home_screen_includes})
